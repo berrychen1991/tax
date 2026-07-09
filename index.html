@@ -185,13 +185,31 @@
     .report,.detail,.warn{box-shadow:none;break-inside:avoid}
   }
 
-  /* 匯出圖片專用：壓縮上下留白，讓整張更接近 A4 比例、不會拉太長 */
+  /* 匯出圖片專用：固定為 A4(794) 寬版面與「固定 px」字級，
+     不受裝置 viewport / vw / 手機 media query 影響，
+     確保量測高度與實際渲染完全一致（解決 iOS 底部被裁切） */
+  .exp-root{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.6;color:var(--ink)}
   .exp-root .rhead{padding:24px 24px 20px}
-  .exp-root .report .inner{padding:22px 34px 28px}
-  .exp-root .cols-head{margin:2px 0 2px}
-  .exp-root .rrow{padding:12px 0}
-  .exp-root .finalbar{margin-top:16px}
-  .exp-root .benefit{margin-top:12px;padding:16px}
+  .exp-root .rhead .kicker{font-size:14px}
+  .exp-root .rhead h1{font-size:36px}
+  .exp-root .rhead .who{font-size:20px}
+  .exp-root .report .inner{padding:22px 34px 30px}
+  .exp-root .cols-head{margin:2px 0 4px;grid-template-columns:1fr 64px 1fr}
+  .exp-root .cols-head .ch{font-size:24px;padding:14px 10px}
+  .exp-root .rrow{padding:13px 0;grid-template-columns:1fr 64px 1fr}
+  .exp-root .cell{padding:0 16px}
+  .exp-root .label{font-size:18px}
+  .exp-root .big{font-size:40px}
+  .exp-root .sm{font-size:15px}
+  .exp-root .dot{width:42px;height:42px;font-size:14px}
+  .exp-root .deduct-list{font-size:17px}
+  .exp-root .tag{font-size:19px}
+  .exp-root .finalbar{grid-template-columns:1fr 1fr;margin-top:18px}
+  .exp-root .fb{padding:20px}
+  .exp-root .fb .big{font-size:42px}
+  .exp-root .fb .label{font-size:18px}
+  .exp-root .benefit{margin-top:14px;padding:18px;font-size:30px}
+  .exp-root .benefit .k{font-size:15px}
 </style>
 
 <div class="wrap">
@@ -540,7 +558,7 @@ async function exportImage(){
     holder.setAttribute('style',`position:fixed;left:-99999px;top:0;width:${width}px;background:#fff`);
     holder.appendChild(clone.cloneNode(true));
     document.body.appendChild(holder);
-    const height=Math.ceil(holder.firstChild.getBoundingClientRect().height);
+    const height=Math.ceil(holder.firstChild.getBoundingClientRect().height)+2;
     document.body.removeChild(holder);
 
     const xml=new XMLSerializer().serializeToString(clone);
