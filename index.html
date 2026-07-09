@@ -562,13 +562,26 @@ async function exportImage(){
     ctx.fillStyle='#fff'; ctx.fillRect(0,0,width,height);
     ctx.drawImage(img,0,0);
 
-    const name=(document.getElementById('name').value.trim()||'客戶');
-    const fname=name+'_傳承稅務精算報告.png';
-    canvas.toBlob(b=>{
-      const a=document.createElement('a');
-      a.href=URL.createObjectURL(b); a.download=fname; a.click();
-      setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-    },'image/png');
+    const cname=(document.getElementById('name').value.trim()||'客戶');
+    const fname=cname+'_傳承稅務精算報告.png';
+    const blob=await new Promise(res=>canvas.toBlob(res,'image/png'));
+
+    // iOS / 支援裝置：跳出系統分享介面（內含「儲存影像」「儲存到檔案」）
+    try{
+      const file=new File([blob],fname,{type:'image/png'});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:'資產傳承與稅務規劃效益計算'});
+        return; // 分享成功，結束
+      }
+    }catch(e){
+      if(e && e.name==='AbortError') return; // 使用者按了取消，不再下載
+      // 其他錯誤：往下改用一般下載
+    }
+
+    // 桌機 / 不支援分享：直接下載
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=fname; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }catch(err){
     alert('圖片產生失敗，建議改用桌機版 Chrome / Edge 瀏覽器再試一次。\n\n'+err);
   }finally{
