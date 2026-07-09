@@ -1,6 +1,6 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>高資產傳承與稅務規劃精算報告</title>
+<title>資產傳承與稅務規劃效益計算</title>
 <style id="appstyle">
   :root, .exp-root{
     --navy:#0e1e38;
@@ -75,31 +75,31 @@
     box-shadow:inset 0 0 0 1px rgba(227,205,151,.28);
   }
   .rhead::after{content:"";position:absolute;left:22px;right:22px;top:14px;bottom:14px;border:1px solid rgba(227,205,151,.22);border-radius:8px;pointer-events:none}
-  .rhead .kicker{font-size:13px;letter-spacing:.42em;color:var(--gold-line);font-weight:600;text-transform:uppercase}
-  .rhead h1{font-size:clamp(25px,3.7vw,40px);margin:12px 0 12px;font-weight:800;letter-spacing:.02em;color:#fff;line-height:1.35}
-  .rhead .who{color:rgba(255,255,255,.82);font-size:16px}
+  .rhead .kicker{font-size:14px;letter-spacing:.42em;color:var(--gold-line);font-weight:600;text-transform:uppercase}
+  .rhead h1{font-size:clamp(28px,4.6vw,44px);margin:12px 0 12px;font-weight:800;letter-spacing:.02em;color:#fff;line-height:1.35}
+  .rhead .who{color:rgba(255,255,255,.82);font-size:clamp(17px,2.6vw,21px)}
   .rhead .who b{color:var(--gold-line);font-weight:700}
   .rule-gold{width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--gold-b),transparent);margin:16px auto 0}
 
   .report .inner{padding:32px 40px 40px}
 
   .cols-head{display:grid;grid-template-columns:1fr 64px 1fr;gap:0;margin:6px 0 6px}
-  .cols-head .ch{text-align:center;font-weight:800;font-size:clamp(15px,2vw,19px);padding:13px 10px;border-radius:10px;letter-spacing:.03em}
+  .cols-head .ch{text-align:center;font-weight:800;font-size:clamp(19px,3.2vw,25px);padding:15px 10px;border-radius:10px;letter-spacing:.03em}
   .ch-a{color:var(--navy2);background:var(--panel);border:1px solid var(--line)}
   .ch-b{color:#fff;background:linear-gradient(135deg,#16294a,var(--navy));border:1px solid var(--gold);box-shadow:0 4px 12px rgba(14,30,56,.18)}
   .cols-head .ch-mid{}
 
-  .rrow{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0;padding:18px 0;border-bottom:1px solid var(--line2)}
+  .rrow{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0;padding:20px 0;border-bottom:1px solid var(--line2)}
   .rrow:last-child{border-bottom:none}
   .cell{min-width:0;padding:0 16px}
   .cell.a{text-align:right}
   .cell.b{text-align:left}
-  .label{font-size:14px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px;letter-spacing:.02em}
-  .big{font-size:clamp(21px,2.7vw,29px);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.2}
+  .label{font-size:clamp(16px,2.4vw,19px);color:var(--muted);font-weight:700;display:block;margin-bottom:6px;letter-spacing:.02em}
+  .big{font-size:clamp(28px,5.4vw,42px);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em;line-height:1.2}
   .big.blue{color:var(--navy)}
   .big.red{color:var(--neg)}
   .big.zero{color:var(--muted);font-weight:700}
-  .sm{font-size:13.5px;color:var(--muted)}
+  .sm{font-size:clamp(14px,2.1vw,16px);color:var(--muted)}
   .axis{display:flex;align-items:center;justify-content:center}
   .dot{
     width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#16294a,var(--navy));
@@ -112,13 +112,13 @@
   .dot::after{bottom:-18px;height:18px}
   .rrow:first-of-type .dot::before,.rrow:last-of-type .dot::after{display:none}
 
-  .deduct-list{list-style:none;margin:0;padding:0;font-size:14px;color:var(--navy2)}
+  .deduct-list{list-style:none;margin:0;padding:0;font-size:clamp(15px,2.3vw,18px);color:var(--navy2)}
   .deduct-list li{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
   .cell.a .deduct-list li{flex-direction:row-reverse}
   .deduct-list li span:last-child{font-variant-numeric:tabular-nums}
   .deduct-total{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-weight:800;color:var(--navy)}
 
-  .tag{display:inline-block;margin-top:9px;padding:7px 14px;border-radius:6px;font-weight:700;font-size:14.5px;letter-spacing:.01em}
+  .tag{display:inline-block;margin-top:10px;padding:9px 16px;border-radius:6px;font-weight:700;font-size:clamp(16px,2.7vw,20px);letter-spacing:.01em}
   .tag-save{background:#e9f5ee;color:var(--pos);border:1px solid #c2e2ce}
   .tag-amp{background:linear-gradient(135deg,#faf4e6,#f3e9cf);color:#8a6820;border:1px solid var(--gold-line)}
 
@@ -126,15 +126,15 @@
   .fb{padding:22px;border-radius:12px;text-align:center}
   .fb-a{background:var(--panel);border:1px solid var(--line)}
   .fb-b{background:linear-gradient(135deg,#16294a,var(--navy));color:#fff;border:1px solid var(--gold);box-shadow:0 8px 22px rgba(14,30,56,.22)}
-  .fb .label{color:inherit;opacity:.82;font-size:14.5px}
-  .fb .big{color:inherit;font-size:clamp(23px,3.1vw,32px)}
+  .fb .label{color:inherit;opacity:.82;font-size:clamp(16px,2.4vw,19px)}
+  .fb .big{color:inherit;font-size:clamp(30px,5.8vw,44px)}
   .fb-b .label{color:var(--gold-line);opacity:1}
   .fb-b .big{color:#fff}
 
   .benefit{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
     background:linear-gradient(135deg,#faf4e6,#f1e6c9);border:1px solid var(--gold-line);border-left:5px solid var(--gold);
-    border-radius:10px;padding:20px;font-size:clamp(18px,2.7vw,25px);font-weight:800;color:var(--navy)}
-  .benefit .k{font-size:13px;letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase}
+    border-radius:10px;padding:22px;font-size:clamp(23px,4.3vw,32px);font-weight:800;color:var(--navy)}
+  .benefit .k{font-size:clamp(14px,2vw,16px);letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase}
   .benefit b{color:var(--neg)}
 
   /* ---------- 明細 / 級距 ---------- */
@@ -165,10 +165,16 @@
     body{font-size:16px}
     .report .inner,.detail{padding-left:18px;padding-right:18px}
     .rhead{padding:26px 16px 24px}
+    .rhead h1{font-size:24px}
     .rrow,.cols-head{grid-template-columns:1fr 46px 1fr}
     .cell{padding:0 8px}
     .dot{width:36px;height:36px;font-size:12px}
-    .cols-head .ch{font-size:14px;padding:10px 6px}
+    .cols-head .ch{font-size:16px;padding:10px 6px}
+    .big{font-size:21px}
+    .fb .big{font-size:25px}
+    .tag{font-size:15px}
+    .deduct-list{font-size:14px}
+    .benefit{font-size:20px}
     .twocol,.finalbar{grid-template-columns:1fr}
     .warn ol{columns:1}
   }
@@ -178,6 +184,14 @@
     .wrap{padding:0;max-width:none}
     .report,.detail,.warn{box-shadow:none;break-inside:avoid}
   }
+
+  /* 匯出圖片專用：壓縮上下留白，讓整張更接近 A4 比例、不會拉太長 */
+  .exp-root .rhead{padding:24px 24px 20px}
+  .exp-root .report .inner{padding:22px 34px 28px}
+  .exp-root .cols-head{margin:2px 0 2px}
+  .exp-root .rrow{padding:12px 0}
+  .exp-root .finalbar{margin-top:16px}
+  .exp-root .benefit{margin-top:12px;padding:16px}
 </style>
 
 <div class="wrap">
@@ -248,7 +262,7 @@
   <div class="report" id="report">
     <div class="rhead">
       <div class="kicker">Wealth Succession &amp; Tax Planning</div>
-      <h1 class="serif" id="rTitle">2 億元 高資產傳承與稅務規劃精算報告</h1>
+      <h1 class="serif" id="rTitle">資產傳承與稅務規劃效益計算</h1>
       <div class="who">被保險人：<b id="rName">＿＿＿＿＿＿</b></div>
       <div class="rule-gold"></div>
     </div>
@@ -285,7 +299,7 @@
       </div>
 
       <div class="rrow">
-        <div class="cell a"><span class="label">應納遺產稅額</span><span class="big" id="a_tax"></span></div>
+        <div class="cell a"><span class="label">應納遺產稅額</span><span class="big red" id="a_tax"></span></div>
         <div class="axis"><div class="dot">05</div></div>
         <div class="cell b"><span class="label">應納遺產稅額</span><span class="big blue" id="b_tax"></span><br><span class="tag tag-save" id="saveTag"></span></div>
       </div>
@@ -434,7 +448,7 @@ function calc(){
   const benefit=final2-final1;
   const amp=premium>0?payout/premium:0;
 
-  document.getElementById('rTitle').textContent=fmtCH(asset).replace(/\s/g,'')+' 高資產傳承與稅務規劃精算報告';
+  document.getElementById('rTitle').textContent='資產傳承與稅務規劃效益計算';
   document.getElementById('rName').textContent=name||'＿＿＿＿＿＿';
   document.getElementById('a_asset').textContent=fmtCH(asset);
   document.getElementById('b_asset').textContent=fmtCH(asset);
@@ -516,16 +530,17 @@ async function exportImage(){
   btn.textContent='圖片產生中…'; btn.disabled=true;
   try{
     const node=document.getElementById('report');
-    const width=Math.max(760, node.offsetWidth);
+    const width=794; // A4 寬度（210mm @96dpi），字級才不會被手機縮太小
     const css=document.getElementById('appstyle').textContent;
     const clone=node.cloneNode(true);
 
-    // 離屏量測固定寬度下的高度
+    // 離屏量測固定寬度下的高度（需套用 exp-root 壓縮樣式，量到的高度才與實際渲染一致）
     const holder=document.createElement('div');
+    holder.className='exp-root';
     holder.setAttribute('style',`position:fixed;left:-99999px;top:0;width:${width}px;background:#fff`);
     holder.appendChild(clone.cloneNode(true));
     document.body.appendChild(holder);
-    const height=holder.firstChild.offsetHeight;
+    const height=Math.ceil(holder.firstChild.getBoundingClientRect().height);
     document.body.removeChild(holder);
 
     const xml=new XMLSerializer().serializeToString(clone);
